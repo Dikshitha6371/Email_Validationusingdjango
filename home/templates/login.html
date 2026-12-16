@@ -1,0 +1,61 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <form action="" method="POST">
+        {% csrf_token %}
+        PHONE:  <input type="tel" name="num">
+        <br><br>
+        <button type="submit">Send otp</button>
+    </form>
+</body>
+</html> -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Login using your registered mobile number</p>
+         {% if error %}
+  <p style="color: red; background: #ffe0e0; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; text-align:center;">
+    {{ error }}
+  </p>
+{% endif %}
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" name="num"
+                       placeholder="Enter your mobile number"
+                       pattern="[6-9][0-9]{9}" maxlength="10"
+                       required>
+            </div>
+
+            <button type="submit">SEND OTP</button>
+
+        </form>
+
+        <p class="footer-text">
+            Don't have an account?
+            <a href="/register/">Register</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

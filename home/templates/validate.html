@@ -1,0 +1,182 @@
+ <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validate</title>
+</head>
+<body>
+    <form action="" method="POST">
+        {% csrf_token %}
+        ENTER THE OTP: <input type="number" name="num1"><br><br>
+        CONFIRM THE OTP: <input type="number" name="num2"><br><br>
+        <button type="submit">Validate</button>
+    </form>
+    
+</body>
+</html> -->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification</title>
+    <style>
+        * {
+    box-sizing: border-box;
+     }
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f9;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px 15px;
+    background-color: #172b4d;
+    color: white;
+    text-align: center;
+    border-radius: 20px;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.otp-boxes {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.otp-boxes input {
+    width: 65px;
+    height: 65px;
+    background-color: white;
+    color: #172b4d;
+    border: none;
+    border-radius: 12px;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+}
+
+.otp-boxes input:focus {
+    border: 3px solid #60a5fa;
+}
+
+button {
+    padding: 17px 30px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #172b4d;
+    background-color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #dbeafe;
+}
+
+.footer-text {
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+@media(max-width: 450px) {
+
+    .container {
+        padding: 25px 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .form-group label {
+        font-size: 20px;
+    }
+
+    .otp-boxes {
+        gap: 7px;
+    }
+
+    .otp-boxes input {
+        width: 45px;
+        height: 50px;
+        font-size: 21px;
+    }
+
+    button {
+        font-size: 18px;
+    }
+}
+    </style>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>OTP Verification</h1>
+        <p class="subtitle">
+            Please enter the OTP sent to your mobile number
+        </p>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Enter OTP</label>
+                <input type="password" name="num"
+                       placeholder="Enter your OTP"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm OTP</label>
+                <input type="password" name="num2"
+                       placeholder="Confirm your OTP"
+                       required>
+            </div>
+
+            <button type="submit">VERIFY OTP</button>
+
+        </form>
+
+        <p class="footer-text">
+            OTP verification helps secure your account.
+        </p>
+
+    </div>
+
+</body>
+</html>
+ 
